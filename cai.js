@@ -10,7 +10,7 @@
  let off=false;try{off=!!sessionStorage.getItem("caiX")}catch(e){}
  if(off)return;
  if(ios)show(`<b>Cài app lên iPhone, iPad</b><br>Mở trang này bằng Safari, bấm nút Chia sẻ (ô vuông có mũi tên lên), chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>.`);
- addEventListener("beforeinstallprompt",e=>{e.preventDefault();show("<b>Cài app Toán lớp 4</b><br>Mở nhanh từ màn hình, dùng được khi không có mạng.",true);
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();show("<b>Cài app Ôn tập lớp 4</b><br>Mở nhanh từ màn hình, dùng được khi không có mạng.",true);
   box.querySelector(".chk").onclick=()=>{e.prompt();box.hidden=true}});
  addEventListener("appinstalled",()=>box.hidden=true);
 })();

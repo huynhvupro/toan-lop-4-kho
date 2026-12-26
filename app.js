@@ -18,6 +18,8 @@ const TOPICS={
  th3:{n:"⭐ Tổng – hiệu nâng cao (3 bước)",i:"🎯",c:"#be185d"},
  td:{n:"⭐ Toán tư duy (nâng cao)",i:"💡",c:"#7c3aed"}};
 const HARD=["lv3","th3","td"];
+/* gộp thông tin dạng bài Toán, Tiếng Việt, học sinh giỏi */
+const CHU={...TOPICS,...TVT,...HSG};
 /* Mẹo ghi nhớ theo dạng bài – hiện dưới lời giải câu sai */
 const TIPS={
  doc:"Đọc, viết số theo từng lớp (đơn vị – nghìn – triệu), mỗi lớp có 3 hàng. Giá trị của một chữ số phụ thuộc vào hàng mà nó đứng.",
@@ -37,14 +39,15 @@ const TIPS={
  lv3:"Bài nhiều bước: viết ra từng bước, mỗi bước tìm một đại lượng trung gian. Cuối cùng đọc lại câu hỏi xem đề hỏi gì.",
  th3:"Tìm tổng hoặc hiệu bị \"giấu\" trước (qua trung bình cộng, nửa chu vi, chuyển qua lại…). Chuyển k từ bên này sang bên kia thì hiệu thay đổi 2 × k. Hiệu số tuổi không đổi theo thời gian.",
  td:"Thử với số nhỏ, vẽ hình hoặc lập bảng để tìm quy luật. Cẩn thận bẫy: số khoảng cách = số cây − 1 (trồng một đầu) hoặc số cây + 1 (trồng hai đầu)."};
+const MEO={...TIPS,...TVTIP,...HTIP};
 const EXAMS={
- gk1:{name:"Giữa học kỳ 1",icon:"🍂",desc:"Số đến lớp triệu, làm tròn, biểu thức chứa chữ, yến – tạ – tấn, m² – dm² – mm², góc, toán 3 bước",terms:[1],n:15,min:40,col:"#f59e0b,#ef4444",
+ gk1:{name:"Giữa học kì 1",icon:"🍂",desc:"Số đến lớp triệu, làm tròn, biểu thức chứa chữ, yến – tạ – tấn, m² – dm² – mm², góc, toán 3 bước",terms:[1],n:15,min:40,col:"#f59e0b,#ef4444",
   plan:{doc:3,ss:2,tinh:2,dv:2,hh:1,lv:1,th:1}},
- ck1:{name:"Cuối học kỳ 1",icon:"❄️",desc:"Toàn bộ HK1: số lớp triệu, cộng trừ nhân chia, tính thuận tiện, đơn vị đo, hình thoi – bình hành, tổng – hiệu",terms:[1,2],n:15,min:40,col:"#3b82f6,#6366f1",
+ ck1:{name:"Cuối học kì 1",icon:"❄️",desc:"Toàn bộ HK1: số lớp triệu, cộng trừ nhân chia, tính thuận tiện, đơn vị đo, hình thoi – bình hành, tổng – hiệu",terms:[1,2],n:15,min:40,col:"#3b82f6,#6366f1",
   plan:{doc:2,ss:1,tinh:2,dc:1,dv:2,hh:2,th:1,lv:1}},
- gk2:{name:"Giữa học kỳ 2",icon:"🌸",desc:"Dấu hiệu chia hết, phân số, diện tích, hình bình hành, hình thoi, biểu đồ, đặt tính chia",terms:[3],n:15,min:35,col:"#ec4899,#a855f7",
+ gk2:{name:"Giữa học kì 2",icon:"🌸",desc:"Dấu hiệu chia hết, phân số, diện tích, hình bình hành, hình thoi, biểu đồ, đặt tính chia",terms:[3],n:15,min:35,col:"#ec4899,#a855f7",
   plan:{cd:2,ps:4,hh:2,dv:1,lv:1,tk:1,dc:1}},
- ck2:{name:"Cuối học kỳ 2",icon:"☀️",desc:"Phân số, tỉ số, tổng/hiệu – tỉ, bản đồ, biểu đồ, đặt tính chia và tổng hợp",terms:[3,4],n:15,min:40,col:"#10b981,#06b6d4",
+ ck2:{name:"Cuối học kì 2",icon:"☀️",desc:"Phân số, tỉ số, tổng/hiệu – tỉ, bản đồ, biểu đồ, đặt tính chia và tổng hợp",terms:[3,4],n:15,min:40,col:"#10b981,#06b6d4",
   plan:{ps:3,tl:3,cd:1,hh:1,dv:1,lv:1,tk:1,dc:1}}};
 const NHARD=3; /* số câu nâng cao mỗi đề */
 const TERMF={all:[1,2,3,4],hk1:[1,2],hk2:[3,4]};
@@ -56,7 +59,11 @@ const setHist=(k,f)=>{const h=hist();h[k]=f(h[k]);localStorage.setItem("toan4",J
 const mm=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 
 /* ---- chấm đáp án ---- */
-const norm=s=>String(s).replace(/[\s.,]/g,"").toLowerCase();
+/* cùng một chữ nhưng gõ dấu khác kiểu (hoà/hòa, thuý/thúy) thì vẫn tính là giống nhau */
+const DAU2=[["oà","òa"],["oá","óa"],["oả","ỏa"],["oã","õa"],["oạ","ọa"],["oè","òe"],["oé","óe"],["oẻ","ỏe"],["oẽ","õe"],["oẹ","ọe"],["uỳ","ùy"],["uý","úy"],["uỷ","ủy"],["uỹ","ũy"],["uỵ","ụy"]];
+const chuan=s=>DAU2.reduce((t,[a,b])=>t.replaceAll(a,b),String(s).normalize("NFC"));
+const norm=s=>chuan(String(s).toLowerCase()).replace(/[\s.,]/g,"");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 function pf(s){s=String(s).trim().replace(/\s+/g,"");const m=s.match(/^(\d+)\/(\d+)$/);if(m&&+m[2])return[+m[1],+m[2]];return null}
 function eqAns(a,b){const x=pf(a),y=pf(b);
   if(x&&(y||/^\d+$/.test(norm(b)))){const yy=y||[+norm(b),1];return x[0]*yy[1]==yy[0]*x[1]}
@@ -69,34 +76,10 @@ const unreduced=(q,a)=>{if(q.opts||q.kind||!/rút gọn|tối giản/i.test(q.q)
 const cellsOk=(q,a)=>q.blank.filter(c=>a&&a[c]===q.cells[c].v).length;
 function isOk(q,a){if(a==null||a==="")return false;
   if(q.kind)return cellsOk(q,a)==q.blank.length;
+  if(q.multi)return a.length==q.dung.length&&q.dung.every(j=>a.includes(j));
   if(q.opts)return a===q.ans;
+  if(q.exact){const g=t=>chuan(t).trim().replace(/\s+/g," ").replace(/\.$/,"");return g(a)==g(q.ans)}
   return eqAns(bareNum(q,a),q.ans)&&!unreduced(q,a)}
-
-/* ---- Trang chủ ---- */
-function home(){
- clearInterval(timerId);S=null;const h=hist();
- const done=h._n||0;
- let x=`<section class="hero"><div><h2>Chào bạn nhỏ! 👋</h2><p>Hôm nay mình cùng luyện Toán nhé. Chọn một đề thi thử hoặc ôn theo dạng bài.</p><button class="bv ${isPro()?"on":""}" onclick="moPro()">${isPro()?"⭐ Bản Pro":"Bản Free · Nâng cấp Pro"}</button></div>
- <div class="stats"><div><b>${done}</b><span>lượt làm bài</span></div><div><b>${h._q||0}</b><span>câu đã làm</span></div><div><b>${h._c||0}</b><span>câu đúng</span></div></div></section>`;
- x+=`<h3 class="sec">📝 Thi thử theo kỳ</h3><div class="grid g2">`;
- for(const k in EXAMS){const e=EXAMS[k];
-  x+=`<div class="exam ${khoaDe(k)?"khoa":""}" style="--g:linear-gradient(135deg,${e.col.split(",").join(",")})" onclick="startExam('${k}')">
-   <div class="ei">${e.icon}</div><div><b>${e.name}${khoaDe(k)?` <i class="lk">🔒 Pro</i>`:""}</b><p>${e.desc}</p>
-   <div class="meta"><span>${e.n} câu (có ${NHARD} câu nâng cao)</span><span>⏱ ${e.min} phút</span>${h[k]!=null?`<span class="bst">⭐ Cao nhất ${h[k]}</span>`:""}</div></div></div>`}
- x+=`</div><h3 class="sec">🎯 Tổng ôn theo dạng bài</h3>
- <div class="opts2"><label>Học kỳ <select onchange="CFG.term=this.value;home()">
-  <option value="all" ${CFG.term=="all"?"selected":""}>Cả năm</option><option value="hk1" ${CFG.term=="hk1"?"selected":""}>Học kỳ 1</option><option value="hk2" ${CFG.term=="hk2"?"selected":""}>Học kỳ 2</option></select></label>
-  <label>Số câu mỗi lượt <select onchange="CFG.n=+this.value">${[5,10,15,20,30,40].map(n=>`<option ${CFG.n==n?"selected":""}>${n}</option>`).join("")}</select></label></div>
- <div class="grid g3">`;
- const terms=TERMF[CFG.term];
- for(const k in TOPICS){
-  const cnt=bank().filter(b=>b.topic==k&&terms.includes(b.term)).length;
-  if(!cnt)continue;const t=TOPICS[k];
-  x+=`<div class="topic ${khoaDang(k)?"khoa":""}" style="--c:${t.c}" onclick="startTopic('${k}')"><div class="ti">${t.i}</div><b>${t.n}</b>
-   <small>${khoaDang(k)?`<i class="lk">🔒 Pro</i>`:`${cnt} câu trong ngân hàng`}</small>${h["t_"+k]!=null?`<span class="bst">Tốt nhất: ${h["t_"+k]}%</span>`:""}</div>`}
- x+=`</div><div class="own"><b>✍️ Tự nhập phép chia để luyện từng bước ${isPro()?"":`<i class="lk">🔒 Pro</i>`}</b><input id="oa" inputmode="numeric" value="41257" aria-label="Số bị chia"> : <input id="ob" inputmode="numeric" value="12" aria-label="Số chia" style="width:80px"><select id="om" aria-label="Mức độ"><option value="all">Điền tất cả các ô</option><option value="some">Khuyết một nửa số ô</option></select><button class="chk" onclick="ownDiv()">Bắt đầu</button><span class="er" id="oe"></span></div><p class="foot">${isPro()?`Ngân hàng hiện có ${fmt(BANK.length)} câu.`:`Bản Free có ${fmt(bank().length)} câu, bản Pro có ${fmt(BANK.length)} câu.`} Mỗi đề rút ngẫu nhiên 15 câu từ ngân hàng của kỳ đó.<br>${LIENHE}</p>`;
- app.innerHTML=x;window.scrollTo(0,0);
-}
 
 /* ---- Đặt tính điền khuyết ---- */
 const CLS={q:"cq",p:"cp",r:"cr",h:"ch",m:"cp"};
@@ -144,35 +127,44 @@ function ownDiv(){if(!isPro())return moPro("Tự nhập phép chia có ở bản
  if(!Number.isInteger(a)||!Number.isInteger(b)||!b||!a){er.textContent="Em nhập đủ số bị chia và số chia nhé.";return}
  if(a>9999999||b>999||b<2){er.textContent="Số bị chia có nhiều nhất 7 chữ số, số chia từ 2 đến 999.";return}
  if(a<b){er.textContent="Số bị chia phải lớn hơn hoặc bằng số chia.";return}
- S={mode:"topic",key:"dc",custom:true,qs:[{id:"own",topic:"dc",term:0,...divQ(a,b,$("om").value=="all")}],ans:{},rv:{},revealAll:false};
- clearInterval(timerId);renderPlay()}
+ batDau("topic",[{id:"own",topic:"dc",term:0,...divQ(a,b,$("om").value=="all")}],{custom:true,icon:"✍️",ten:"Tự nhập phép chia",again:"mo('toan')"})}
 
 /* ---- Hiển thị câu hỏi ---- */
+/* giữ các lớp của một số trên cùng một dòng (328 522), không đụng vào hình vẽ */
+const lien=t=>String(t).split(/(<svg[\s\S]*?<\/svg>)/).map(p=>p.startsWith("<svg")?p:p.replace(/(\d) (?=\d{3}(?!\d))/g,"$1\u00a0")).join("");
 function qHTML(q,i){
  const a=S.ans[i],rev=S.revealAll||S.rv[i],ok=isOk(q,a),topic=S.mode=="topic";
- const t=TOPICS[q.topic];
- let x=`<div class="qc ${rev?(ok?"qok":"qbad"):""}" id="q${i}"><div class="qh"><span class="num">${i+1}</span><span class="tag" style="--c:${t.c}">${t.i} ${t.n}</span></div><p class="qt">${q.q}</p>`;
+ const t=CHU[q.topic];
+ let x=`<div class="qc ${rev?(ok?"qok":"qbad"):""}" id="q${i}"><div class="qh"><span class="num">${i+1}</span><span class="tag" style="--c:${t.c}">${t.i} ${t.n}</span></div><p class="qt">${lien(q.q)}</p>`;
  if(q.opts){
   x+=`<div class="opts">`;
   q.opts.forEach((o,j)=>{let c="opt";
    if(rev){if(j==q.ans)c+=" ok";else if(a===j)c+=" bad"}else if(a===j)c+=" sel";
-   x+=`<button class="${c}" ${rev?"disabled":""} onclick="choose(${i},${j})"><span class="l">${"ABCD"[j]}</span><span>${o}</span></button>`});
+   x+=`<button class="${c}" ${rev?"disabled":""} onclick="choose(${i},${j})"><span class="l">${"ABCD"[j]}</span><span>${lien(o)}</span></button>`});
   x+=`</div>`;
+ }else if(q.multi){const m=a||[];
+  x+=`<div class="tu">${q.multi.map((w,j)=>{const d=q.dung.includes(j),c=m.includes(j);return `<button aria-pressed="${c}" class="${rev?(d?"ok":c?"bad":""):c?"sel":""}" ${rev?"disabled":""} onclick="chonTu_(${i},${j},this)">${w}</button>`}).join("")}</div>`;
+  if(topic&&!rev)x+=`<div class="dbtn"><button class="chk" onclick="check(${i})">Kiểm tra</button></div>`;
  }else if(q.kind){
   if(!rev)x+=`<div class="lg">${q.kind=="div"?`<span style="color:#4f46e5"><i></i>Chia</span><span style="color:#b45309"><i></i>Nhân</span><span style="color:#047857"><i></i>Trừ</span><span style="color:#0369a1"><i></i>Hạ</span>`:"Điền từ phải sang trái."}</div>`;
   x+=dtHTML(q,i,rev?"rev":"in");
   if(topic&&!rev)x+=`<div class="dbtn"><button class="chk" onclick="check(${i})">Kiểm tra</button><button class="chk hb" onclick="dtHint(${i})">Gợi ý</button></div><div class="hintb" id="ht${i}" hidden></div>`;
  }else{
-  x+=`<div class="inrow"><input class="ans ${rev?(ok?"ok":"bad"):""}" id="in${i}" value="${a??""}" placeholder="Nhập đáp án..." autocomplete="off" ${rev?"disabled":""} oninput="S.ans[${i}]=this.value;upd()" onkeydown="if(event.key==='Enter')check(${i})">${topic&&!rev?`<button class="chk" onclick="check(${i})">Kiểm tra</button>`:""}</div>`;
+  x+=`<div class="inrow"><input class="ans ${rev?(ok?"ok":"bad"):""}" id="in${i}" value="${esc(a??"")}" placeholder="Nhập đáp án..." autocomplete="off" ${rev?"disabled":""} oninput="S.ans[${i}]=this.value;upd()" onkeydown="if(event.key==='Enter')check(${i})">${topic&&!rev?`<button class="chk" onclick="check(${i})">Kiểm tra</button>`:""}</div>`;
  }
  if(rev){
   if(ok)x+=`<div class="exp g">✔ Chính xác!<br><span>${q.exp||""}</span></div>`;
-  else{const mine=q.kind?`<b>đúng ${cellsOk(q,a)}/${q.blank.length} ô</b>`:answered(i)?`<b class="wr">${q.opts?q.opts[a]:a}</b>`:`<i>Em chưa làm câu này</i>`;
-   x+=`<div class="exp r"><div class="cmp"><span>✘ Bài làm của em: ${mine}</span><span>✔ Đáp án đúng: <b class="rt">${q.opts?q.opts[q.ans]:/^\d{4,}$/.test(q.ans)?fmt(q.ans):q.ans}</b></span></div>${unreduced(q,a)&&eqAns(a,q.ans)?`<div class="tip" style="margin:0 0 8px">Phân số của em có giá trị đúng nhưng <b>chưa rút gọn</b> đến tối giản.</div>`:""}
-    <div class="sol"><b>📖 Lời giải:</b>${q.kind?dtHTML(q,-1,"sol"):"<br>"}${q.exp||"(chưa có lời giải)"}</div>${TIPS[q.topic]?`<div class="tip">💡 <b>Ghi nhớ:</b> ${TIPS[q.topic]}</div>`:""}</div>`}
+  else{const mine=q.kind?`<b>đúng ${cellsOk(q,a)}/${q.blank.length} ô</b>`:answered(i)?`<b class="wr">${q.multi?a.map(j=>q.multi[j]).join(", "):q.opts?q.opts[a]:esc(a)}</b>`:`<i>Em chưa làm câu này</i>`;
+   x+=`<div class="exp r"><div class="cmp"><span>✘ Bài làm của em: ${mine}</span><span>✔ Đáp án đúng: <b class="rt">${q.multi?q.dung.map(j=>q.multi[j]).join(", "):q.opts?q.opts[q.ans]:/^\d{4,}$/.test(q.ans)?fmt(q.ans):q.ans}</b></span></div>${unreduced(q,a)&&eqAns(a,q.ans)?`<div class="tip" style="margin:0 0 8px">Phân số của em có giá trị đúng nhưng <b>chưa rút gọn</b> đến tối giản.</div>`:""}
+    <div class="sol"><b>📖 Lời giải:</b>${q.kind?dtHTML(q,-1,"sol"):"<br>"}${q.exp||"(chưa có lời giải)"}</div>${MEO[q.topic]?`<div class="tip">💡 <b>Ghi nhớ:</b> ${MEO[q.topic]}</div>`:""}</div>`}
  }
  return x+`</div>`;
 }
+/* bài đọc hiện một lần, trước câu hỏi đầu tiên của bài đó */
+const docHTML=d=>`<article class="doc"><h3>📖 ${d.t}</h3>${d.x.split("\n").filter(p=>p.trim()).map(p=>`<p>${p}</p>`).join("")}</article>`;
+function dsCau(loc){let x="",cu="";S.qs.forEach((q,i)=>{if(loc&&!loc(q,i))return;
+  if(q.doc&&q.doc.t!=cu)x+=S.revealAll?`<details class="docd"><summary>Xem lại bài đọc: ${q.doc.t}</summary>${docHTML(q.doc)}</details>`:docHTML(q.doc);cu=q.doc?q.doc.t:"";x+=qHTML(q,i)});return x}
+function chonTu_(i,j,b){if(S.revealAll||S.rv[i])return;const a=S.ans[i]=S.ans[i]||[],k=a.indexOf(j);k<0?a.push(j):a.splice(k,1);b.classList.toggle("sel",k<0);b.setAttribute("aria-pressed",k<0);upd()}
 function repaint(i){const e=$("q"+i);if(e)e.outerHTML=qHTML(S.qs[i],i)}
 function choose(i,j){
  if(S.revealAll||S.rv[i])return;
@@ -182,14 +174,14 @@ function choose(i,j){
 function check(i){
  if(S.mode!="topic"||S.rv[i])return;
  if(S.qs[i].kind&&!S.ans[i]){dtHint(i);return}
- if(S.ans[i]==null||S.ans[i]==="")return;
+ if(!answered(i))return;
  const q=S.qs[i];
  if(q.kind){const left=q.blank.filter(c=>!S.ans[i][c]);
   if(left.length){const el=$("ht"+i);el.innerHTML=`Em còn ${left.length} ô chưa điền.`;el.hidden=false;const e=$("k"+i+"_"+left[0]);if(e)e.focus();return}}
  S.rv[i]=true;repaint(i);upd();
 }
 function go(i){const e=$("q"+i);if(e)e.scrollIntoView({behavior:"smooth",block:"center"})}
-function answered(i){const a=S.ans[i];return a!=null&&a!==""}
+function answered(i){const a=S.ans[i];return a!=null&&a!==""&&!(Array.isArray(a)&&!a.length)}
 function upd(){
  if(!S||S.revealAll)return;
  const n=S.qs.length;let d=0;
@@ -215,20 +207,19 @@ function startExam(k){
  base=base.slice(0,e.n-nh);
  /* trắc nghiệm trước, tự luận (điền đáp số) sau, nâng cao cuối đề */
  const qs=shuffle(base.filter(q=>q.opts)).concat(shuffle(base.filter(q=>!q.opts)),pickBalanced(hp,nh));
- S={mode:"exam",key:k,qs,ans:{},rv:{},revealAll:false,left:e.min*60};
- clearInterval(timerId);
- timerId=setInterval(()=>{S.left--;const t=$("tm");if(t){t.textContent="⏱ "+mm(S.left);if(S.left<300)t.classList.add("warn")}if(S.left<=0)finishExam()},1000);
- renderPlay();
+ batDau("exam",qs,{icon:e.icon,ten:e.name,hk:k,again:`startExam('${k}')`,left:e.min*60});
 }
 function renderPlay(){
- const exam=S.mode=="exam";
- const title=exam?`${EXAMS[S.key].icon} ${EXAMS[S.key].name}`:S.retry?`🔁 Làm lại các câu sai`:`${TOPICS[S.key].i} ${TOPICS[S.key].n}`;
- let x=`<div class="topbar"><div class="tb1"><b>${title}</b><span id="cnt">0/${S.qs.length}</span>${exam?`<span class="timer" id="tm">⏱ ${mm(S.left)}</span>`:`<span class="hint">Chọn/nhập đáp án để xem kết quả ngay</span>`}</div>
+ const exam=S.mode=="exam";document.body.classList.add("choi");
+ const title=`${S.icon} ${S.ten}`;
+ let x=`<div class="topbar"><div class="tb1"><b>${title}</b><span id="cnt">0/${S.qs.length}</span>${S.left?`<span class="timer" id="tm">⏱ ${mm(S.left)}</span>`:`<span class="hint">${exam?"Làm xong bấm Nộp bài để chấm điểm":"Biết đúng sai ngay sau mỗi câu"}</span>`}</div>
   <div class="progress"><i id="pg"></i></div>${navHTML()}</div>`;
- S.qs.forEach((q,i)=>x+=qHTML(q,i));
- x+=`<div class="actions"><button class="btn green" onclick="${exam?"if(confirm('Nộp bài?'))finishExam()":"finishTopic()"}">${exam?"✅ Nộp bài":"🏁 Hoàn thành"}</button><button class="btn sec" onclick="if(confirm('Thoát và bỏ bài làm?'))home()">Thoát</button></div>`;
+ x+=dsCau();if(S.viet)x+=vietHTML(S.viet);
+ x+=`<div class="actions"><button class="btn green" onclick="nop()">${exam?"✅ Nộp bài":"🏁 Hoàn thành"}</button><button class="btn sec" onclick="if(confirm('Thoát và bỏ bài làm?'))home()">Thoát</button></div>`;
  app.innerHTML=x;window.scrollTo(0,0);upd();
 }
+function nop(){const c=S.qs.filter((q,i)=>!answered(i)).length;
+ if(c?confirm(`Em còn ${c} câu chưa làm. Vẫn ${S.mode=="exam"?"nộp bài":"kết thúc"}?`):S.mode!="exam"||confirm("Nộp bài?"))S.mode=="exam"?finishExam():finishTopic()}
 function summary(){
  const n=S.qs.length,by={};let c=0;
  S.qs.forEach((q,i)=>{const o=isOk(q,S.ans[i]);if(o)c++;const b=by[q.topic]=by[q.topic]||[0,0];b[1]++;if(o)b[0]++});
@@ -236,52 +227,43 @@ function summary(){
 }
 function resultHTML(title,again){
  const {n,c,by}=summary(),pct=Math.round(c/n*100),sc=Math.round(c/n*100)/10;
- const msg=pct>=90?["🏆","Xuất sắc! Bạn làm rất tốt!"]:pct>=70?["🌟","Khá tốt! Ôn thêm chút nữa là hoàn hảo."]:pct>=50?["💪","Cố lên! Hãy xem lại các câu sai nhé."]:["📚","Đừng nản! Luyện thêm theo từng dạng bài nhé."];
+ const msg=pct>=90?["🏆","Xuất sắc! Em làm rất tốt!"]:pct>=70?["🌟","Khá tốt! Ôn thêm chút nữa là hoàn hảo."]:pct>=50?["💪","Cố lên! Hãy xem lại các câu sai nhé."]:["📚","Đừng nản! Luyện thêm theo từng dạng bài nhé."];
  let x=`<div class="result"><div class="emo">${msg[0]}</div><h2>${title}</h2>
   <div class="ring" style="--p:${pct}"><div><b>${S.mode=="exam"?sc:pct+"%"}</b><span>${S.mode=="exam"?"điểm":"đúng"}</span></div></div>
   <p>Đúng <b class="gr">${c}</b>/${n} câu — ${msg[1]}</p><div class="bytopic">`;
- for(const k in by){const [a,b]=by[k],t=TOPICS[k];x+=`<div class="brow"><span>${t.i} ${t.n}</span><div class="bar2"><i style="width:${a/b*100}%;background:${t.c}"></i></div><em>${a}/${b}</em></div>`}
- x+=`</div><div class="actions"><button class="btn" onclick="${again}">🔄 Làm lại bộ mới</button><button class="btn sec" onclick="home()">🏠 Trang chủ</button>${n-c?`<button class="btn amber" onclick="retryWrong()">🔁 Làm lại ${n-c} câu sai</button>`:""}</div></div><div id="rv"></div>`;
+ for(const k in by){const [a,b]=by[k],t=CHU[k];x+=`<div class="brow"><span>${t.i} ${t.n}</span><div class="bar2"><i style="width:${a/b*100}%;background:${t.c}"></i></div><em>${a}/${b}</em></div>`}
+ x+=`</div><div class="actions"><button class="btn" onclick="${again}">🔄 ${/^mo\(/.test(again)?"Quay lại":"Làm bộ mới"}</button><button class="btn sec" onclick="home()">🏠 Xong</button>${n-c?`<button class="btn amber" onclick="retryWrong()">🔁 Làm lại ${n-c} câu sai</button>`:""}</div></div><div id="rv"></div>`;
  return x;
 }
 function renderReview(){
  const nw=S.qs.filter((q,i)=>!isOk(q,S.ans[i])).length;
- let x="";S.qs.forEach((q,i)=>{if(!S.onlyWrong||!isOk(q,S.ans[i]))x+=qHTML(q,i)});
+ const x=dsCau((q,i)=>!S.onlyWrong||!isOk(q,S.ans[i]));
  const head=S.onlyWrong?`📖 Lời giải các câu làm sai (${nw} câu)`:`📋 Xem lại toàn bộ bài làm`;
  const tg=`<button class="btn sec sm" onclick="toggleWrong()">${S.onlyWrong?"Xem tất cả các câu":"Chỉ xem câu sai"}</button>`;
  $("rv").innerHTML=`<div class="rvh"><h3 class="sec">${head}</h3>${tg}</div>`+(S.onlyWrong?`<p class="rvnote">Em đọc kĩ lời giải và phần ghi nhớ, sau đó bấm <b>🔁 Làm lại câu sai</b> để luyện lại nhé.</p>`:"")
-  +(x||`<div class="qc qok"><p class="qt">🎉 Bạn không sai câu nào!</p></div>`);
+  +(x||`<div class="qc qok"><p class="qt">🎉 Em không sai câu nào!</p></div>`);
 }
 function toggleWrong(){S.onlyWrong=!S.onlyWrong;renderReview()}
 /* Làm lại riêng các câu sai (chấm ngay từng câu) */
 function retryWrong(){
  const qs=S.qs.filter((q,i)=>!isOk(q,S.ans[i]));if(!qs.length)return;
- const origin=S.origin||{mode:S.mode,key:S.key};
- S={mode:"topic",retry:true,origin,key:S.key,qs,ans:{},rv:{},revealAll:false};
- clearInterval(timerId);renderPlay();
+ batDau("topic",qs,{icon:"🔁",ten:"Làm lại các câu sai",again:S.again});
 }
-function recordStats(){const {n,c}=summary();setHist("_n",v=>(v||0)+1);setHist("_q",v=>(v||0)+n);setHist("_c",v=>(v||0)+c)}
-function finishExam(){
+function recordStats(){const {n,c}=summary();setHist("_n",v=>(v||0)+1);setHist("_q",v=>(v||0)+n);setHist("_c",v=>(v||0)+c);ghiNgay();ghiSo()}
+/* Kết thúc bài: đề thi và phiếu tuần chấm thang 10, các bài khác tính phần trăm. Làm chưa được nửa số câu thì không lưu kết quả */
+function ketThuc(){
  clearInterval(timerId);S.revealAll=true;S.onlyWrong=true;
- const {n,c}=summary(),sc=Math.round(c/n*100)/10;
- setHist(S.key,v=>Math.max(v||0,sc));recordStats();
- app.innerHTML=resultHTML(EXAMS[S.key].name,`startExam('${S.key}')`);renderReview();window.scrollTo(0,0);
+ const {n,c}=summary(),lam=S.qs.filter((q,i)=>answered(i)).length;
+ if(S.hk&&lam*2>=n){setHist(S.hk,v=>Math.max(v||0,S.mode=="exam"?Math.round(c/n*100)/10:Math.round(c/n*100)));if(S.phieu)setHist("l_"+S.hk,v=>(v||0)+1)}
+ if(lam)recordStats();
+ app.innerHTML=resultHTML(S.ten,S.again);renderReview();window.scrollTo(0,0);
 }
+const finishExam=ketThuc,finishTopic=ketThuc;
 
 /* ---- Luyện theo dạng ---- */
 function startTopic(k){
  if(khoaDang(k))return moPro("Dạng toán nâng cao này có ở bản Pro.");
  const terms=TERMF[CFG.term];
  const pool=bank().filter(b=>b.topic==k&&terms.includes(b.term));
- S={mode:"topic",key:k,qs:pickBalanced(pool,CFG.n).sort((a,b)=>(a.lv||0)-(b.lv||0)),ans:{},rv:{},revealAll:false};
- clearInterval(timerId);renderPlay();
+ batDau("topic",pickBalanced(pool,CFG.n).sort((a,b)=>(a.lv||0)-(b.lv||0)),{icon:TOPICS[k].i,ten:TOPICS[k].n,hk:"t_"+k,again:`startTopic('${k}')`});
 }
-function finishTopic(){
- S.revealAll=true;S.onlyWrong=true;
- const {n,c}=summary();
- if(S.retry){const o=S.origin;recordStats();
-  app.innerHTML=resultHTML("Làm lại các câu sai",o.mode=="exam"?`startExam('${o.key}')`:`startTopic('${o.key}')`);renderReview();window.scrollTo(0,0);return}
- if(!S.custom)setHist("t_"+S.key,v=>Math.max(v||0,Math.round(c/n*100)));recordStats();
- app.innerHTML=resultHTML(TOPICS[S.key].n,`startTopic('${S.key}')`);renderReview();window.scrollTo(0,0);
-}
-home();

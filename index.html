@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ôn tập Toán lớp 4</title>
+<title>Ôn tập Toán, Tiếng Việt lớp 4</title>
 <meta name="theme-color" content="#4f46e5">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Toán lớp 4">
+<meta name="apple-mobile-web-app-title" content="Lớp 4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
@@ -124,18 +124,59 @@ header{padding-top:calc(16px + env(safe-area-inset-top))}.topbar{padding-top:cal
 .pb .px{position:absolute;right:12px;top:12px;border:0;background:none;font-size:20px;padding:8px;color:#64748b;cursor:pointer}.pb .pv{background:#eef2ff;border-radius:10px;padding:8px 12px}
 .mm{display:flex;gap:10px;align-items:center}.mm b{font-size:24px;letter-spacing:2px;background:#f1f5f9;border-radius:10px;padding:6px 14px;user-select:all}.mm .chk{padding:11px 16px}
 .pb textarea{width:100%;font-size:16px;font-family:inherit;border:2px solid #cbd5e1;border-radius:12px;padding:10px;resize:vertical}.pe{color:#b91c1c;font-size:15px}.pe:empty{display:none}
+/* Các mục */
+button{font-family:inherit;color:inherit}.exam,.topic{border:0;text-align:left;font-size:16px;width:100%;font-family:inherit}.topic{border-top:5px solid var(--c)}.exam>span:last-child{flex:1}.ed{display:block;margin:4px 0 10px;font-size:14px;line-height:1.4}.exam .meta .bst{color:#b45309}.exam .lk{color:#92400e}.topic .ti{display:block}
+#tabs{max-width:960px;margin:14px auto 0;padding:0 14px;display:flex;gap:8px}
+#tabs button{flex:1;border:0;background:#fff;border-radius:14px;padding:10px 6px;font-size:15px;font-weight:600;cursor:pointer;color:#475569;box-shadow:0 2px 8px #0000000d;display:flex;gap:7px;align-items:center;justify-content:center;white-space:nowrap}
+#tabs i{font-style:normal}#tabs button.on{background:var(--ind);color:#fff}
+.choi #tabs{display:none}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #818cf8;outline-offset:2px}
+.dau{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.dau .sec{margin:8px 0}
+.wk{display:flex;gap:6px;align-items:center}.wk button{width:42px;height:42px;border:0;border-radius:12px;background:#fff;font-size:22px;cursor:pointer;box-shadow:0 2px 8px #0000000d}.wk button:disabled{opacity:.35;cursor:default}
+.wk select,.chinh select{padding:9px 12px;border-radius:12px;border:2px solid #c7d2fe;background:#fff;font-size:16px}
+.ghi{color:var(--mut);font-size:15px;margin:4px 0 14px;line-height:1.5}.lkb{border:0;background:none;color:var(--ind);font-weight:700;text-decoration:underline;font-size:15px;cursor:pointer;padding:6px 2px}
+.ngay{background:#fff;border-radius:18px;padding:14px 16px 16px;margin-bottom:12px;box-shadow:0 3px 12px #0000000d;scroll-margin:90px}.ngay h4{margin:0 0 10px;font-size:17px;color:#312e81}.ngay.nay{box-shadow:0 0 0 3px #818cf8}.ngay h4 small{background:var(--ind);color:#fff;border-radius:20px;padding:2px 10px;font-size:12px;margin-left:6px}
+.phs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ph{display:flex;flex-direction:column;gap:4px;text-align:left;border:2px solid #c7d2fe;background:#eef2ff;border-radius:16px;padding:14px;cursor:pointer;font-size:15px;transition:.15s;min-width:0}.ph.v{border-color:#99f6e4;background:#f0fdfa}
+.ph:hover{transform:translateY(-2px);box-shadow:0 6px 16px #0002}.ph b{font-size:17px}.ph span{color:#475569;line-height:1.4;flex:1}.ph em{font-style:normal;font-weight:700;color:var(--ind)}.ph.v em{color:#0f766e}.ph.xong em{color:#15803d}
+.tien{background:#fff;border-radius:18px;padding:16px;margin-top:14px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between;box-shadow:0 3px 12px #0000000d}
+.cham{display:flex;gap:6px}.cham button{border:0;background:none;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;min-width:44px}.cham small{color:var(--mut);font-size:13px}.cham i{width:32px;height:8px;border-radius:8px;background:#e2e8f0}.cham i.t{background:#6366f1}.cham i.v{background:#14b8a6}
+.chinh{font-size:15px;color:var(--mut)}.chinh select{margin-left:6px}
+.the{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:0;background:#fff;border-radius:18px;padding:16px;cursor:pointer;box-shadow:0 3px 12px #0000000f;font-size:16px}.the i{font-style:normal;font-size:30px}.the b,.the small{display:block}.the small{color:var(--mut);margin-top:3px;line-height:1.4;font-size:14px}.the.sai{margin-top:14px;background:#fffbeb;border:2px solid #fcd34d}
+.own .rong{flex:1 1 260px;min-width:0;max-width:100%}.own{margin-top:0}
+.st,.docd{background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:8px;box-shadow:0 2px 8px #0000000a}.st summary,.docd summary,.viet summary{cursor:pointer;font-weight:600;padding:4px 0}.st p{margin:8px 0 4px;line-height:1.6;color:#334155}
+.doc{background:#fffdf5;border:1px solid #fde68a;border-radius:18px;padding:18px 20px;margin-bottom:14px;font-size:17px;line-height:1.7}.doc h3{margin:0 0 8px;color:#92400e}.doc p{margin:0 0 8px}.docd .doc{margin:10px 0 0}
+.tu{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.tu button{border:2px solid #cbd5e1;background:#fff;border-radius:12px;padding:9px 14px;font-size:17px;cursor:pointer}.tu .sel{border-color:var(--ind);background:#e0e7ff}.tu .ok{border-color:#22c55e;background:#dcfce7}.tu .bad{border-color:#ef4444;background:#fee2e2}
+.viet{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 12px #0000000d}.viet h3{margin:0 0 6px;color:#312e81}.viet .de{font-size:18px;font-weight:600;line-height:1.5;margin:6px 0 10px}.viet li{margin:4px 0;line-height:1.5}.viet textarea{width:100%;font:inherit;font-size:17px;line-height:1.7;border:2px solid #cbd5e1;border-radius:12px;padding:12px;margin-top:10px;resize:vertical}.dk{display:flex;gap:10px;align-items:center;padding:7px 0}.dk input{width:20px;height:20px;flex:none}
+@media(max-width:700px){
+ #tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:2px;background:#fff;box-shadow:0 -4px 16px #0002}
+ #tabs button{flex-direction:column;gap:2px;padding:6px 0;font-size:11px;box-shadow:none;min-width:0}#tabs i{font-size:20px;line-height:1}#tabs button.on{background:#e0e7ff;color:#3730a3}
+ body:not(.choi) main{margin-bottom:96px}body:not(.choi) .cai{bottom:calc(76px + env(safe-area-inset-bottom))}
+ header h1{font-size:19px}header p{font-size:13px}header .logo{width:48px;height:48px}.stats{width:100%}.stats div{flex:1;padding:8px 4px}
+ .ph{padding:12px}.ph span{font-size:14px}.exam p,.ed{font-size:14px}.exam{padding:16px}
+}
+.inrow .chk{min-height:46px}.rvnote{margin:10px 0 12px}
+@media(max-width:560px){.inrow input.ans{flex:1;min-width:0}.g3{grid-template-columns:1fr 1fr;gap:10px}.topic{padding:12px;font-size:15px}.grid .the{grid-column:1/-1}}
+@media(max-width:400px){.phs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header onclick="home()"><div class="in"><img class="logo" src="icons/logo.png" alt="Lớp Vật Lý Thầy Vũ"><div><h1>Ôn tập Toán lớp 4</h1><p>Thi thử giữa kỳ, cuối kỳ &amp; luyện tập theo dạng bài</p></div></div></header>
+<header onclick="veDau()"><div class="in"><img class="logo" src="icons/logo.png" alt="Lớp Vật Lý Thầy Vũ"><div><h1>Ôn tập Toán, Tiếng Việt lớp 4</h1><p>Theo ngày, theo tuần, thi thử, nâng cao</p></div></div></header>
+<nav id="tabs" aria-label="Các mục"></nav>
 <main id="app"></main>
 <script charset="utf-8" src="data.js"></script>
 <script charset="utf-8" src="gen.js"></script>
 <script charset="utf-8" src="kntt.js"></script>
 <script charset="utf-8" src="them.js"></script>
 <script charset="utf-8" src="hard.js"></script>
+<script charset="utf-8" src="tv-doc.js"></script>
+<script charset="utf-8" src="tv.js"></script>
+<script charset="utf-8" src="hsg.js"></script>
+<script charset="utf-8" src="bai.js"></script>
 <script charset="utf-8" src="pro.js"></script>
 <script charset="utf-8" src="app.js"></script>
+<script charset="utf-8" src="muc.js"></script>
 <script charset="utf-8" src="cai.js"></script>
 </body>
 </html>

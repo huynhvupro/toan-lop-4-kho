@@ -4,6 +4,9 @@
 const LIENHE="ThS. Huỳnh Vũ - 0979383428";
 const FREE={exams:["gk1"],          // các đề thi thử được mở ở bản Free
   lock:["lv3","th3","td"],          // các dạng chỉ có ở bản Pro
+  tuan:2,                           // số tuần đầu mở ở mục Theo ngày, Theo tuần, đọc hiểu, đề viết
+  tv:["v_dt","v_dgt","v_ct"],       // các chủ đề Tiếng Việt được mở
+  hsg:["c1"],                       // các chuyên đề học sinh giỏi được mở
   moi:12, moiKho:6};                // số câu mỗi dạng, mỗi giai đoạn ở bản Free (dạng thường / nâng cao)
 
 /* --- SHA-256 và kiểm tra chữ ký ECDSA P-256 --- */
@@ -55,6 +58,8 @@ const isPro=()=>!!PRO.ok;
 const FREEBANK=(()=>{const c={};rnd=seeded(4);const L=shuffle(BANK);rnd=Math.random;return L.filter(q=>{const k=q.topic+q.term;c[k]=(c[k]||0)+1;return c[k]<=(FREE.lock.includes(q.topic)?FREE.moiKho:FREE.moi)})})();
 const bank=()=>isPro()?BANK:FREEBANK;
 const khoaDe=k=>!isPro()&&!FREE.exams.includes(k),khoaDang=k=>!isPro()&&FREE.lock.includes(k);
+const khoaTuan=w=>!isPro()&&w>FREE.tuan,khoaTV=k=>!isPro()&&!FREE.tv.includes(k),khoaHSG=k=>!isPro()&&!FREE.hsg.includes(k);
+const khoaBai=b=>!isPro()&&!TOANW.slice(0,FREE.tuan).flat().includes(+b);
 
 /* --- Hộp thoại kích hoạt --- */
 function moPro(vi){let d=document.getElementById("pro");if(!d){d=document.createElement("div");d.id="pro";d.className="pm";document.body.append(d);d.onclick=e=>{if(e.target==d)dongPro()}}
@@ -62,7 +67,7 @@ function moPro(vi){let d=document.getElementById("pro");if(!d){d=document.create
   d.innerHTML=`<div class="pb" role="dialog" aria-modal="true" aria-label="Bản Pro"><button class="px" onclick="dongPro()" aria-label="Đóng">✕</button>`+(isPro()?
    `<h2>Bản Pro đã kích hoạt</h2><p>${PRO.ten?`Cấp cho: <b id="pten"></b><br>`:""}Hạn dùng: <b>${PRO.han?ngay(PRO.han):"không giới hạn"}</b><br>Mã máy: <b>${MAMAY}</b></p>`
    :`<h2>Nâng cấp bản Pro</h2>${vi?`<p class="pv">${vi}</p>`:""}
-    <ul><li>Toàn bộ ${fmt(BANK.length)} câu hỏi (bản Free có ${fmt(FREEBANK.length)} câu)</li><li>Đủ 4 đề thi thử: giữa kỳ, cuối kỳ của cả hai học kỳ</li><li>3 dạng toán nâng cao</li><li>Tự nhập phép chia để luyện từng bước</li></ul>
+    <ul><li>Bài làm theo ngày và theo tuần đủ 35 tuần, cả Toán và Tiếng Việt</li><li>Đủ 17 chủ đề Tiếng Việt, 70 bài đọc hiểu, 35 đề viết</li><li>11 chuyên đề Toán nâng cao và đề thử sức học sinh giỏi</li><li>Toàn bộ ${fmt(BANK.length)} câu hỏi Toán (bản Free có ${fmt(FREEBANK.length)} câu)</li><li>Đủ 4 đề thi thử: giữa kì, cuối kì của cả hai học kì</li><li>Tự nhập phép chia để luyện từng bước</li></ul>
     ${tab?`<p class="pv">Trên iPhone, iPad: hãy thêm app vào MH chính trước, rồi mở app từ biểu tượng để kích hoạt.</p>`:""}
     <p><b>1.</b> Gửi mã máy này cho <b>${LIENHE}</b>:</p><div class="mm"><b>${MAMAY}</b><button class="chk" onclick="chepMa(this)">Sao chép</button></div>
     <p><b>2.</b> Dán mã kích hoạt nhận được vào đây:</p><textarea id="pma" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Mã kích hoạt" placeholder="T4...."></textarea><p class="pe" id="pe" role="alert"></p>
